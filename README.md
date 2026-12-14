@@ -1,14 +1,14 @@
-Craft App Libraries
-===================
+Decode Libs
+============
 
-<a href="https://sonarcloud.io/project/overview?id=storytold_craft-libs"><img alt="Scanned by SonarCloud" src="https://img.shields.io/badge/Scanned_by-SonarCloud-4b9fd5?style=flat-square&logo=sonarqubecloud&logoColor=white"></a>
-<a href="https://coderabbit.ai"><img alt="Reviewed by CodeRabbit" src="https://img.shields.io/coderabbit/prs/github/storytold/craft-libs?style=flat-square&label=Reviewed%20by%20CodeRabbit&logo=coderabbit"></a>
+Mantido pela Decode Analytics. Bibliotecas compartilhadas da suíte Decode.
 
-This repo contains libraries used by the various Craft Apps. It's a Rust monorepo workspace, and the libraries can be included by any Craft Apps that need them.
+
+This repo contains libraries used by the Decode apps. It's a Rust monorepo workspace, and the libraries can be included by any Decode app that needs them.
 
 In the future this may grow to include non-Rust library code.
 
-If any libraries grow beyond Craft App usage, eg. RAW format support, they may be promoted out and into their own libraries for the broader ecosystem to take advantage of.
+If any libraries grow beyond Decode app usage, eg. RAW format support, they may be promoted out and into their own libraries for the broader ecosystem to take advantage of.
 
 
 ## Layout
@@ -20,7 +20,7 @@ member depends on is registered in `[workspace.dependencies]` in the root `Cargo
 
 ## Use a released version
 
-The first coordinated release is **[v0.1.0](https://github.com/storytold/craft-libs/releases/tag/v0.1.0)**.
+The first coordinated release is **[v0.1.0](https://github.com/Kaiqueaurelio/decode-libs/releases/tag/v0.1.0)**.
 It gives consumers a fixed baseline while development continues on `main`. All five crates
 share this version. They require Rust 1.95 or later; the UI integrations use egui 0.36.
 
@@ -28,10 +28,10 @@ Add only the crates you need, using the same tag for every craft-libs dependency
 
 ```toml
 [dependencies]
-craft-ui = { git = "https://github.com/storytold/craft-libs", tag = "v0.1.0" }
-craft-settings = { git = "https://github.com/storytold/craft-libs", tag = "v0.1.0" }
+craft-ui = { git = "https://github.com/Kaiqueaurelio/decode-libs", tag = "v0.1.0" }
+craft-settings = { git = "https://github.com/Kaiqueaurelio/decode-libs", tag = "v0.1.0" }
 # Optional, for egui close handling and the macOS application menu:
-craft-quit = { git = "https://github.com/storytold/craft-libs", tag = "v0.1.0", features = ["menu"] }
+craft-quit = { git = "https://github.com/Kaiqueaurelio/decode-libs", tag = "v0.1.0", features = ["menu"] }
 ```
 
 `craft-atomic` and `craft-print` use the same dependency syntax. Enable `craft-ui`'s
@@ -39,7 +39,7 @@ craft-quit = { git = "https://github.com/storytold/craft-libs", tag = "v0.1.0", 
 crates.io publication is deferred.
 
 Release tags are never moved or reused. For a commit pin, resolve the tag with
-`git ls-remote https://github.com/storytold/craft-libs 'refs/tags/v0.1.0^{}'` and replace
+`git ls-remote https://github.com/Kaiqueaurelio/decode-libs 'refs/tags/v0.1.0^{}'` and replace
 `tag = "v0.1.0"` with `rev = "<full commit SHA>"` on every craft-libs dependency.
 Use either `tag` or `rev`, not both. An existing commit pin keeps working; switching to this
 release may require adapting to changes since that commit.
